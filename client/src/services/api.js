@@ -3,7 +3,9 @@ const BASE_URL = '/api';
 async function request(endpoint, options = {}) {
   const url = BASE_URL + endpoint;
   const config = { headers: { 'Content-Type': 'application/json' }, ...options };
+
   const response = await fetch(url, config);
+  if (!response.ok) {
     const error = await response.json().catch(() => ({ error: 'Request failed' }));
     throw new Error(error.error || 'HTTP ' + response.status);
   }
